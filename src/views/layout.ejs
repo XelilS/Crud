@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Snippet Manager</h1>
+        <nav>
+            <a href="/">Home</a> |
+            <a href="/snippets">Snippets</a>
+            <% if (user) { %>
+                | <a href="/snippets/create">Create Snippet</a>
+                | <a href="/auth/logout">Logout</a>
+            <% } else { %>
+                | <a href="/auth/login">Login</a> | <a href="/auth/register">Register</a>
+            <% } %>
+        </nav>
+    </header>
+
+    <% if (messages.success_msg) { %>
+        <p class="flash success"><%= messages.success_msg %></p>
+    <% } %>
+    <% if (messages.error_msg) { %>
+        <p class="flash error"><%= messages.error_msg %></p>
+    <% } %>
+
+    <main>
+        <%- include(view) %>
+    </main>
+
+    <footer>
+    </footer>
+</body>
+</html>

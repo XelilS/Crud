@@ -1,0 +1,9 @@
+<h2>Welcome to Snippet Manager</h2>
+
+<% if (user) { %>
+    <p>Welcome, <%= user.username %>! <a href="/auth/logout">Logout</a></p>
+    <p><a href="/snippets">View Your Snippets</a></p>
+    <p><a href="/snippets/create">Create a Snippet</a></p>
+<% } else { %>
+    <p>Manage your code snippets. Use the navigation bar above!</p>
+<% } %>

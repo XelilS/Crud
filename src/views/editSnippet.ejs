@@ -1,0 +1,11 @@
+<h2>Edit Snippet</h2>
+
+<form action="/snippets/<%= snippet._id %>?_method=PUT" method="POST">
+    <label for="title">Title:</label>
+    <input type="text" id="title" name="title" value="<%= snippet.title %>" required>
+
+    <label for="code">Code:</label>
+    <textarea id="code" name="code" required><%= snippet.code %></textarea>
+
+    <button type="submit">Save Changes</button>
+</form>

@@ -1,0 +1,17 @@
+<% if (typeof error_msg !== "undefined" && error_msg.length) { %>
+    <p style="color: red;"><%= error_msg %></p>
+<% } %>
+<% if (typeof success_msg !== "undefined" && success_msg.length) { %>
+    <p style="color: green;"><%= success_msg %></p>
+<% } %>
+
+
+<h2>Register</h2>
+<form action="/auth/register" method="POST">
+    <label>Username:</label>
+    <input type="text" name="username" required>
+    <label>Password:</label>
+    <input type="password" name="password" required>
+    <button type="submit">Register</button>
+</form>
+<p>Already have an account? <a href="/auth/login">Login here</a></p>
